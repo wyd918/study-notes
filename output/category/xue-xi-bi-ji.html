@@ -18,7 +18,159 @@
 
                 <aside id="featured" class="body">
                     <article>
-                        <h1 class="entry-title"><a href="/day-31-advanced.html">搭建个人网站并上传到Github</a></h1>
+                        <h1 class="entry-title"><a href="/Day-2026-12-18-study-notes.html">装饰器、线程安全和单例模式</a></h1>
+<footer class="post-info">
+        <abbr class="published" title="2026-12-18T00:00:00+08:00">
+                Published: 周五 18 十二月 2026
+        </abbr>
+
+                <address class="vcard author">
+                        By                                 <a class="url fn" href="/author/andy-wang.html">Andy Wang</a>
+                </address>
+        <p>In <a href="/category/xue-xi-bi-ji.html">学习笔记</a>.</p>
+        
+</footer><!-- /.post-info --><h2>学习内容</h2>
+<ul>
+<li>了解了装饰器函数，学会了使用装饰器和取消装饰器。</li>
+<li>学会了用装饰器来实现单例模式。</li>
+<li>了解了线程的概念以及如何实现线程安全的单例模式。</li>
+</ul>
+<h2>知识点总结</h2>
+<ul>
+<li>装饰器：一种可调用对象，它接收一个函数或者类作为参数，并返回一个新的可调用对象，从而在不修改原对象定义的前提下，增加或改变其行为。</li>
+<li>单例模式：一种创建型设计模式，保证一个类只有一个实例，并提供一个全局访问点来获取该实例。</li>
+<li>线程：操作系统调度的最小执行单元，程序内部的一条执行路线。</li>
+<li>锁：用于保证同一时刻至多只有一个线程能进入被保护的共享资源访问区域（临界区），从而避免竞态条件。</li>
+</ul>
+<h2>代码样例</h2>
+<div class="highlight"><pre><span></span><code><span class="c1"># 装饰器函数使用样例</span>
+<span class="kn">from</span> <span class="nn">functools</span> <span class="kn">import</span> <span class="n">wraps</span>
+<span class="k">def</span> <span class="nf">imform</span><span class="p">(</span><span class="n">func</span><span class="p">):</span>
+    <span class="nd">@wraps</span><span class="p">(</span><span class="n">func</span><span class="p">)</span>
+    <span class="k">def</span> <span class="nf">wrapper</span><span class="p">(</span><span class="o">*</span><span class="n">args</span><span class="p">,</span><span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s1">&#39;函数开始计算&#39;</span><span class="p">)</span>
+        <span class="n">func</span><span class="p">(</span><span class="o">*</span><span class="n">args</span><span class="p">,</span><span class="o">**</span><span class="n">kwargs</span><span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s1">&#39;运行结束&#39;</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">func</span><span class="p">(</span><span class="o">*</span><span class="n">args</span><span class="p">,</span><span class="o">**</span><span class="n">kwargs</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">wrapper</span>
+
+<span class="nd">@imform</span>
+<span class="k">def</span> <span class="nf">add</span><span class="p">(</span><span class="n">a</span><span class="p">,</span><span class="n">b</span><span class="p">):</span>
+    <span class="k">return</span> <span class="n">a</span><span class="o">+</span><span class="n">b</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="n">add</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span><span class="mi">2</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">add</span><span class="o">.</span><span class="vm">__name__</span><span class="p">)</span>
+</code></pre></div>
+
+<div class="highlight"><pre><span></span><code><span class="c1"># 单例模式装饰器代码样例</span>
+<span class="kn">from</span> <span class="nn">functools</span> <span class="kn">import</span> <span class="n">wraps</span>
+<span class="kn">from</span> <span class="nn">threading</span> <span class="kn">import</span> <span class="n">RLock</span>
+
+<span class="k">def</span> <span class="nf">singleton</span><span class="p">(</span><span class="bp">cls</span><span class="p">):</span>
+    <span class="n">instances</span> <span class="o">=</span> <span class="p">{}</span>
+    <span class="nd">@wraps</span><span class="p">(</span><span class="bp">cls</span><span class="p">)</span>
+    <span class="k">def</span> <span class="nf">wrapper</span><span class="p">(</span><span class="o">*</span><span class="n">args</span><span class="p">,</span><span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
+        <span class="c1"># 如果cls不在instances中，将其赋值给instances，如果已经在，直接返回之前的instances。</span>
+        <span class="k">if</span> <span class="bp">cls</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">instances</span><span class="p">:</span>  
+            <span class="n">instances</span><span class="p">[</span><span class="bp">cls</span><span class="p">]</span> <span class="o">=</span> <span class="bp">cls</span><span class="p">(</span><span class="o">*</span><span class="n">args</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">instances</span><span class="p">[</span><span class="bp">cls</span><span class="p">]</span>
+    <span class="k">return</span> <span class="n">wrapper</span>
+
+<span class="c1"># 这里用装饰器相当于是Name = singleton(Name)</span>
+<span class="c1"># 函数嵌套函数，将外层函数赋值给一个变量，此时变量等同于内部这个函数，同时执行了外部函数的其余动作。</span>
+<span class="c1"># 创建了字典instances，此处instances时全局变量，Name指向了wrapper，之后每一次使用Name，其实都是调用了wrapper函数</span>
+<span class="nd">@singleton</span>
+<span class="k">class</span> <span class="nc">Name</span><span class="p">:</span>
+    <span class="k">def</span> <span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="n">name</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">name</span> <span class="o">=</span> <span class="n">name</span>
+
+<span class="n">a</span> <span class="o">=</span> <span class="n">Name</span><span class="p">(</span><span class="s1">&#39;Andy&#39;</span><span class="p">)</span> <span class="c1"># 第一次创建对象，因为之前指向wrapper，将这个对象写入全局变量instances中</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">a</span><span class="o">.</span><span class="n">name</span><span class="p">)</span>
+<span class="n">j</span> <span class="o">=</span> <span class="n">Name</span><span class="p">(</span><span class="s1">&#39;Joy&#39;</span><span class="p">)</span> <span class="c1"># 第二次创建对象，因为instances中对象已经存在，返回结果仍然是第一次的结果</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">j</span><span class="o">.</span><span class="n">name</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">j</span> <span class="ow">is</span> <span class="n">a</span><span class="p">)</span>
+</code></pre></div>
+
+<div class="highlight"><pre><span></span><code><span class="c1"># 线程验证样例</span>
+<span class="kn">import</span> <span class="nn">time</span>
+<span class="kn">import</span> <span class="nn">threading</span>
+
+<span class="k">def</span> <span class="nf">Name</span><span class="p">(</span><span class="n">name</span><span class="p">):</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">&#39;</span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s1">开始&#39;</span><span class="p">)</span>
+    <span class="n">sleep</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">&#39;</span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s1">结束&#39;</span><span class="p">)</span>
+
+<span class="n">t1</span> <span class="o">=</span> <span class="n">threading</span><span class="o">.</span><span class="n">Thread</span><span class="p">(</span><span class="n">target</span><span class="o">=</span><span class="n">Name</span><span class="p">,</span><span class="n">args</span><span class="o">=</span><span class="p">(</span><span class="s1">&#39;Andy&#39;</span><span class="p">,))</span>
+<span class="n">t2</span> <span class="o">=</span> <span class="n">threading</span><span class="o">.</span><span class="n">Thread</span><span class="p">(</span><span class="n">target</span><span class="o">=</span><span class="n">Name</span><span class="p">,</span><span class="n">args</span><span class="o">=</span><span class="p">(</span><span class="s1">&#39;Joy&#39;</span><span class="p">,))</span>
+<span class="c1"># start表示这个线程开始，在主线程外单开一个线程</span>
+<span class="n">t1</span><span class="o">.</span><span class="n">start</span><span class="p">()</span>
+<span class="n">t2</span><span class="o">.</span><span class="n">start</span><span class="p">()</span>
+<span class="c1"># join意思是让主线程停下来等标注的线程执行完，再往下执行，如果不使用join的话，主线程会不等支线程执行完，自己按照顺序向下执行。</span>
+<span class="n">t1</span><span class="o">.</span><span class="n">join</span><span class="p">()</span>
+<span class="n">t2</span><span class="o">.</span><span class="n">join</span><span class="p">()</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="s1">&#39;主线程结束&#39;</span><span class="p">)</span>
+</code></pre></div>
+
+<div class="highlight"><pre><span></span><code><span class="c1"># 线程安全的单例装饰器</span>
+<span class="kn">from</span> <span class="nn">functools</span> <span class="kn">import</span> <span class="n">wraps</span>
+<span class="kn">from</span> <span class="nn">threading</span> <span class="kn">import</span> <span class="n">RLock</span>
+
+<span class="k">def</span> <span class="nf">singleton</span><span class="p">(</span><span class="bp">cls</span><span class="p">):</span>
+    <span class="n">instances</span> <span class="o">=</span> <span class="p">{}</span>
+    <span class="n">locker</span> <span class="o">=</span> <span class="n">RLock</span><span class="p">()</span>
+    <span class="nd">@wraps</span><span class="p">(</span><span class="bp">cls</span><span class="p">)</span>
+    <span class="k">def</span> <span class="nf">wrapper</span><span class="p">(</span><span class="o">*</span><span class="n">args</span><span class="p">,</span><span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
+         <span class="c1"># 用两个if，在第一次instances被赋值后，后面的再调用时发现发现字典里已有值，就不用再重复上锁了，优化了性能</span>
+        <span class="k">if</span> <span class="bp">cls</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">instances</span><span class="p">:</span>
+            <span class="k">with</span> <span class="n">locker</span><span class="p">:</span>
+                <span class="k">if</span> <span class="bp">cls</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">instances</span><span class="p">:</span>
+                    <span class="n">sleep</span><span class="p">(</span><span class="mf">0.1</span><span class="p">)</span>
+                    <span class="n">instances</span><span class="p">[</span><span class="bp">cls</span><span class="p">]</span> <span class="o">=</span> <span class="bp">cls</span><span class="p">(</span><span class="o">*</span><span class="n">args</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">instances</span><span class="p">[</span><span class="bp">cls</span><span class="p">]</span>
+    <span class="k">return</span> <span class="n">wrapper</span>
+
+<span class="c1"># 这里用装饰器相当于是Name = singleton(Name)</span>
+<span class="c1"># 创建了字典instances，Name指向了wrapper，之后每一次使用Name，其实都是调用了wrapper函数</span>
+<span class="nd">@singleton</span>
+<span class="k">class</span> <span class="nc">Name</span><span class="p">:</span>
+    <span class="k">def</span> <span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="n">name</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">name</span> <span class="o">=</span> <span class="n">name</span>
+
+<span class="c1"># a = Name(&#39;Andy&#39;) # 第一次创建对象，因为之前指向wrapper，将这个对象写入instances中</span>
+<span class="c1"># print(a.name)</span>
+<span class="c1"># j = Name(&#39;Joy&#39;) # 第二次创建对象，因为instances中对象已经存在，返回结果仍然是第一次的结果</span>
+<span class="c1"># print(j.name)</span>
+<span class="c1"># print(j is a)</span>
+
+<span class="c1"># 线程安全的单例装饰器</span>
+
+<span class="n">items</span> <span class="o">=</span> <span class="p">[</span>
+    <span class="s1">&#39;A&#39;</span><span class="p">,</span> <span class="s1">&#39;B&#39;</span><span class="p">,</span> <span class="s1">&#39;C&#39;</span><span class="p">,</span> <span class="s1">&#39;D&#39;</span><span class="p">,</span> <span class="s1">&#39;E&#39;</span><span class="p">,</span> <span class="s1">&#39;F&#39;</span><span class="p">,</span> <span class="s1">&#39;G&#39;</span><span class="p">,</span> <span class="s1">&#39;H&#39;</span><span class="p">,</span> <span class="s1">&#39;I&#39;</span><span class="p">,</span> <span class="s1">&#39;J&#39;</span><span class="p">,</span>
+    <span class="s1">&#39;K&#39;</span><span class="p">,</span> <span class="s1">&#39;L&#39;</span><span class="p">,</span> <span class="s1">&#39;M&#39;</span><span class="p">,</span> <span class="s1">&#39;N&#39;</span><span class="p">,</span> <span class="s1">&#39;O&#39;</span><span class="p">,</span> <span class="s1">&#39;P&#39;</span><span class="p">,</span> <span class="s1">&#39;Q&#39;</span><span class="p">,</span> <span class="s1">&#39;R&#39;</span><span class="p">,</span> <span class="s1">&#39;S&#39;</span><span class="p">,</span> <span class="s1">&#39;T&#39;</span><span class="p">,</span>
+    <span class="s1">&#39;U&#39;</span><span class="p">,</span> <span class="s1">&#39;V&#39;</span><span class="p">,</span> <span class="s1">&#39;W&#39;</span><span class="p">,</span> <span class="s1">&#39;X&#39;</span><span class="p">,</span> <span class="s1">&#39;Y&#39;</span><span class="p">,</span> <span class="s1">&#39;Z&#39;</span>
+<span class="p">]</span>
+<span class="k">def</span> <span class="nf">worker</span><span class="p">(</span><span class="n">name</span><span class="p">):</span>
+    <span class="n">a</span> <span class="o">=</span> <span class="n">Name</span><span class="p">(</span><span class="n">name</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">a</span><span class="o">.</span><span class="n">name</span><span class="p">)</span>
+<span class="k">for</span> <span class="n">item</span> <span class="ow">in</span> <span class="n">items</span><span class="p">:</span>
+    <span class="n">t</span> <span class="o">=</span> <span class="n">threading</span><span class="o">.</span><span class="n">Thread</span><span class="p">(</span><span class="n">target</span><span class="o">=</span><span class="n">worker</span><span class="p">,</span><span class="n">args</span><span class="o">=</span><span class="p">(</span><span class="n">item</span><span class="p">,))</span>
+    <span class="n">t</span><span class="o">.</span><span class="n">start</span><span class="p">()</span>
+    <span class="c1"># t.join()</span>
+</code></pre></div>                    </article>
+                </aside><!-- /#featured -->
+                    <section id="content" class="body">
+                        <h1>Other articles</h1>
+                        <hr />
+                        <ol id="posts-list" class="hfeed">
+
+                <li><article class="hentry">
+                    <header>
+                        <h1><a href="/day-31-advanced.html" rel="bookmark"
+                               title="Permalink to 搭建个人网站并上传到Github">搭建个人网站并上传到Github</a></h1>
+                    </header>
+
+                    <div class="entry-content">
 <footer class="post-info">
         <abbr class="published" title="2026-12-13T00:00:00+08:00">
                 Published: 周日 13 十二月 2026
@@ -29,54 +181,15 @@
                 </address>
         <p>In <a href="/category/xue-xi-bi-ji.html">学习笔记</a>.</p>
         
-</footer><!-- /.post-info --><h2>今天学了什么</h2>
+</footer><!-- /.post-info -->                        <h2>今天学了什么</h2>
 <ul>
 <li>在deepseek的指导下，通过pelican搭建个人学习网站，记录我的学习进程</li>
-<li>学完了Python100天第31节的数据结构和算法，包括各种排序算法，贪婪法，骑士巡逻等。其中骑士巡逻非常有意思，但是受限于电脑性能，算出棋盘格子数量为5对应的结果。</li>
-</ul>
-<h2>卡住的地方</h2>
-<ul>
-<li>线程和锁的概念有些模糊，需要补充一些计算机专业的基础知识。</li>
-<li>挖个坑，该天可以统一对比整理一下各种排序算法的实际执行效果和场景，做一个合集。</li>
-</ul>
-<h2>代码片段</h2>
-<div class="highlight"><pre><span></span><code><span class="c1"># ================= 回溯法 ================= #</span>
-<span class="c1"># 按选优条件向前试探，到某一步发现原先选择不是最优或者达不到目标时，就退回一步重新选择</span>
-
-<span class="c1"># 骑士巡逻：骑士的走法是走”日“字（横向两格再纵向一格，或者横向一格再纵向两格）</span>
-<span class="c1"># 目标：让这个骑士走遍棋盘上的每一个格子，且每个格子只能走一次。</span>
-<span class="c1"># 如果最后刚好还能走回起点，就叫闭合巡逻；如果没有走回起点，叫做开放巡逻</span>
-<span class="n">size</span> <span class="o">=</span> <span class="mi">6</span>
-<span class="n">total</span> <span class="o">=</span> <span class="mi">0</span>
-
-<span class="k">def</span> <span class="nf">print_patrol</span><span class="p">(</span><span class="n">board</span><span class="p">):</span>
-    <span class="k">for</span> <span class="n">row</span> <span class="ow">in</span> <span class="n">board</span><span class="p">:</span>
-        <span class="k">for</span> <span class="n">col</span> <span class="ow">in</span> <span class="n">row</span><span class="p">:</span>
-            <span class="nb">print</span><span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="n">col</span><span class="p">)</span><span class="o">.</span><span class="n">center</span><span class="p">(</span><span class="mi">4</span><span class="p">),</span><span class="n">end</span><span class="o">=</span><span class="s1">&#39; &#39;</span><span class="p">)</span>
-        <span class="nb">print</span><span class="p">()</span>
-
-<span class="n">board</span> <span class="o">=</span> <span class="p">[[</span><span class="mi">0</span><span class="p">]</span><span class="o">*</span><span class="n">size</span> <span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">size</span><span class="p">)]</span>
-<span class="k">def</span> <span class="nf">patrol</span><span class="p">(</span><span class="n">board</span><span class="p">,</span><span class="n">row</span><span class="p">,</span><span class="n">col</span><span class="p">,</span><span class="n">step</span><span class="o">=</span><span class="mi">1</span><span class="p">):</span>
-    <span class="k">if</span> <span class="n">row</span> <span class="o">&gt;=</span> <span class="mi">0</span> <span class="ow">and</span> <span class="n">row</span> <span class="o">&lt;</span> <span class="n">size</span> <span class="ow">and</span> <span class="n">col</span> <span class="o">&gt;=</span> <span class="mi">0</span> <span class="ow">and</span> <span class="n">col</span> <span class="o">&lt;</span> <span class="n">size</span> <span class="ow">and</span> <span class="n">board</span><span class="p">[</span><span class="n">row</span><span class="p">][</span><span class="n">col</span><span class="p">]</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
-        <span class="n">board</span><span class="p">[</span><span class="n">row</span><span class="p">][</span><span class="n">col</span><span class="p">]</span> <span class="o">=</span> <span class="n">step</span>
-        <span class="k">if</span> <span class="n">step</span> <span class="o">==</span> <span class="n">size</span> <span class="o">*</span> <span class="n">size</span><span class="p">:</span>
-            <span class="k">global</span> <span class="n">total</span>
-            <span class="n">total</span> <span class="o">+=</span> <span class="mi">1</span>
-            <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">&#39;这是第</span><span class="si">{</span><span class="n">total</span><span class="si">}</span><span class="s1">条路径&#39;</span><span class="p">)</span>
-            <span class="n">print_patrol</span><span class="p">(</span><span class="n">board</span><span class="p">)</span>
-        <span class="n">patrol</span><span class="p">(</span><span class="n">board</span><span class="p">,</span> <span class="n">row</span> <span class="o">+</span> <span class="mi">1</span><span class="p">,</span> <span class="n">col</span> <span class="o">+</span> <span class="mi">2</span><span class="p">,</span> <span class="n">step</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span>
-        <span class="n">patrol</span><span class="p">(</span><span class="n">board</span><span class="p">,</span> <span class="n">row</span> <span class="o">+</span> <span class="mi">2</span><span class="p">,</span> <span class="n">col</span> <span class="o">+</span> <span class="mi">1</span><span class="p">,</span> <span class="n">step</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span>
-        <span class="n">patrol</span><span class="p">(</span><span class="n">board</span><span class="p">,</span> <span class="n">row</span> <span class="o">+</span> <span class="mi">1</span><span class="p">,</span> <span class="n">col</span> <span class="o">-</span> <span class="mi">2</span><span class="p">,</span> <span class="n">step</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span>
-        <span class="n">patrol</span><span class="p">(</span><span class="n">board</span><span class="p">,</span> <span class="n">row</span> <span class="o">+</span> <span class="mi">2</span><span class="p">,</span> <span class="n">col</span> <span class="o">-</span> <span class="mi">1</span><span class="p">,</span> <span class="n">step</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span>
-        <span class="n">patrol</span><span class="p">(</span><span class="n">board</span><span class="p">,</span> <span class="n">row</span> <span class="o">-</span> <span class="mi">1</span><span class="p">,</span> <span class="n">col</span> <span class="o">+</span> <span class="mi">2</span><span class="p">,</span> <span class="n">step</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span>
-        <span class="n">patrol</span><span class="p">(</span><span class="n">board</span><span class="p">,</span> <span class="n">row</span> <span class="o">-</span> <span class="mi">2</span><span class="p">,</span> <span class="n">col</span> <span class="o">+</span> <span class="mi">1</span><span class="p">,</span> <span class="n">step</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span>
-        <span class="n">patrol</span><span class="p">(</span><span class="n">board</span><span class="p">,</span> <span class="n">row</span> <span class="o">-</span> <span class="mi">1</span><span class="p">,</span> <span class="n">col</span> <span class="o">-</span> <span class="mi">2</span><span class="p">,</span> <span class="n">step</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span>
-        <span class="n">patrol</span><span class="p">(</span><span class="n">board</span><span class="p">,</span> <span class="n">row</span> <span class="o">-</span> <span class="mi">2</span><span class="p">,</span> <span class="n">col</span> <span class="o">-</span> <span class="mi">1</span><span class="p">,</span> <span class="n">step</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span>
-        <span class="n">board</span><span class="p">[</span><span class="n">row</span><span class="p">][</span><span class="n">col</span><span class="p">]</span> <span class="o">=</span> <span class="mi">0</span> <span class="c1"># 这是为了撤退回上一步做准备</span>
-
-<span class="n">patrol</span><span class="p">(</span><span class="n">board</span><span class="p">,</span><span class="n">size</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span><span class="n">size</span><span class="o">-</span><span class="mi">1</span><span class="p">)</span>
-</code></pre></div>                    </article>
-                </aside><!-- /#featured -->
+<li>学完了Python100天第31节的数据结构和算法，包括各种排序算法，贪婪法，骑士巡逻等。其中骑士巡逻非常有意思 …</li></ul>
+                        <a class="readmore" href="/day-31-advanced.html">read more</a>
+                    </div><!-- /.entry-content -->
+                </article></li>
+                    </ol><!-- /#posts-list -->
+                    </section><!-- /#content -->
                 <section id="extras" class="body">
                                 <div class="blogroll">
                                         <h2>links</h2>
