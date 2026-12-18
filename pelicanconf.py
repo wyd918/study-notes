@@ -7,6 +7,7 @@ PATH = "content"
 TIMEZONE = 'Asia/Shanghai'
 
 DEFAULT_LANG = 'Chinese (Simplified)'
+THEME = 'themes/blue-penguin-dark-master'
 
 # Feed generation is usually not desired when developing
 FEED_ALL_ATOM = None
