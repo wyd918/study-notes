@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="chinese (simplified)">
+<head>
+        <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>学习笔记 | 绪论</title>
+    <link rel="shortcut icon" type="image/png" href="/favicon.png">
+    <link rel="shortcut icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="stylesheet" href="/theme/css/main.css" type="text/css" />
+    <link rel="stylesheet" href="/theme/css/pygments.css" type="text/css" />
+    <meta name="generator" content="Pelican" />
+    <meta name="description" content="" />
+    <meta name="author" content="Andy Wang" />
+
+</head>
+<body>
+    <header>
+        <nav style="overflow: hidden;">
+            <ul>
+                <li><a href="/">Home</a></li>
+            </ul>
+        </nav>
+        <div class="header_box" style="height: 50px">
+        <h1><a href="/">
+            <image src='' class="avatar" width="50px" /><span class="site_title">学习笔记</span>
+            </a></h1></div>
+        </div>
+    </header>
+    <div id="wrapper">
+        <div id="content">            <h4 class="date">12月 26, 2026</h4>
+
+            <article class="post">
+                <h2 class="title">
+                    <a href="/day-2026-12-26-foundations-of-computer-science.html" rel="bookmark" title="Permanent Link to &quot;绪论&quot;">绪论</a>
+                </h2>
+
+                
+                
+
+                <h2>图灵模型</h2>
+<h3>数据处理器</h3>
+<ul>
+<li><strong>数据处理器</strong>：一种接受输入数据、处理数据并产生输出数据的黑盒。</li>
+<li>若将计算机定义为数据处理器，则便携式计算器也符合这一模型，同时这种模型并没有说明它处理的数据类型，以及是否可以处理一种以上的数据类型，很显然这种定义过于宽泛。</li>
+</ul>
+<h3>可编程数据处理器</h3>
+<ul>
+<li><strong>可编程数据处理器</strong>（个人理解）：一种通用信息处理装置，它接受输入数据和程序，按照程序规定的步骤自动对数据进行处理，并产生输出数据；通过更换或修改程序，可以处理不同任务。</li>
+<li><strong>程序</strong>：用来告诉计算机如何对数据进行数据的指令集合。</li>
+</ul>
+<pre class="mermaid">
+flowchart LR
+    A["输入数据"] --> B["计算机"]
+    C["程序"] --> B
+    B --> D["输出数据"]
+</pre>
+
+<h3>通用图灵机</h3>
+<ul>
+<li><strong>图灵机</strong>：一台由无限纸带、读写头、有限状态控制器和固定转移规则组成的抽象计算装置；它按照当前状态和纸带符号逐步读写、移动和转移状态，从而完成某个固定程序所规定的计算。</li>
+<li><strong>通用图灵机</strong>（计算机的数学和哲学定义）：一台特殊的图灵机，能模拟另一台图灵机的编码作为输入，来模拟那台图灵机的全部行为。</li>
+</ul>
+<h2>冯·诺依曼模型</h2>
+<h3>四个子系统</h3>
+<ul>
+<li><strong>存储器</strong>：用来存储的区域，在计算机处理过程中用来存储数据和程序。</li>
+<li><strong>算术逻辑单元</strong>：用来进行计算和逻辑运算的地方。</li>
+<li><strong>控制单元</strong>：对存储器、算术逻辑单元、输入/输出等子系统进行控制操作的单元。</li>
+<li><strong>输入/输出</strong>：输入子系统负责从计算机外部接收输入数据和程序，输出子系统负责将计算机的处理结果输出到计算机外部。</li>
+</ul>
+<h3>存储程序概念</h3>
+<ul>
+<li>现代计算机的存储器用来存储程序及其相应数据，程序和数据都以<em>位模式</em>（0和1序列）存储在存储器中。</li>
+</ul>
+<h3>指令的顺序执行</h3>
+<ul>
+<li>指令是一条接一条地顺序执行，这是基于冯·诺依曼模型的计算机的初始条件。</li>
+</ul>
+<h2>计算机组成部分</h2>
+<h3>计算机硬件</h3>
+<ul>
+<li>当今的计算机硬件基于冯·诺依曼模型，且包含四部分。</li>
+</ul>
+<h3>数据</h3>
+<h4>存储数据</h4>
+<ul>
+<li>不同类型的数据是以0和1序列的二进制形式存储在计算机内部的。</li>
+</ul>
+<h4>组织数据</h4>
+<ul>
+<li>数据在计算机外部往往需要表现出不同的形式，因此开创了“数据组织”这个新兴的研究领域。如今，数据可以被组织成许多小的单元，在由这些小的单元组织成大的单元，等等。</li>
+</ul>
+<h3>计算机软件</h3>
+<h4>程序必须是存储的</h4>
+<ul>
+<li>在冯·诺依曼模型中，程序和数据一样，是存储在存储器中的。</li>
+</ul>
+<h4>指令的序列</h4>
+<ul>
+<li>程序必须是有序的指令集。</li>
+<li>一条指令操作一个或多个数据项。</li>
+<li>一条指令可以改变它前面指令的作用。</li>
+<li>每个程序可以是不同指令的不同组合，程序员通过组合这些不同的指令来创建任意数量的程序。</li>
+</ul>
+<h4>算法</h4>
+<ul>
+<li>对于不同的问题，程序员应当找到合适的指令（指令序列）来解决，这种按照步骤解决问题的方法就是<strong>算法</strong>。</li>
+</ul>
+<h4>语言</h4>
+<ul>
+<li>早期只有一种被称为<strong>机器语言</strong>的计算机语言，程序员依靠写指令的方式（位模式）来解决问题。</li>
+<li>后来计算机科学家研究出用符号来代表位模式，诞生了现在流行的计算机语言。</li>
+</ul>
+<h4>软件工程</h4>
+<ul>
+<li>软件工程指结构化程序的设计和编写。</li>
+<li>不仅包括用来描述完成某一任务的应用程序，还包括程序设计中所要严格遵循的原理和规则。</li>
+</ul>
+<h4>操作系统</h4>
+<ul>
+<li>操作系统一系列所有程序公用的指令整合在一起，为程序访问计算机部件提供方便的一种管理程序。</li>
+</ul>
+<script type="module">
+    import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
+    mermaid.initialize({ startOnLoad: true });
+</script>
+                <div class="clear"></div>
+
+                <div class="info">
+                    <a href="/day-2026-12-26-foundations-of-computer-science.html">posted at 00:00</a>
+                    &nbsp;&middot;&nbsp;<a href="/category/ji-suan-ji-ke-xue-dao-lun.html" rel="tag">计算机科学导论</a>
+                </div>
+            </article>
+        </div>
+        <div class="clear"></div>
+    </div>
+</body>
+</html>
